@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[CONFERENCE FULL NAME] - Delhi Technological University</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dtu-red: #B22222;
+    --dtu-dark: #1a1a2e;
+    --dtu-navy: #16213e;
+    --dtu-accent: #e63946;
+    --dtu-gold: #c9a84c;
+    --dtu-light: #f8f6f1;
+    --dtu-gray: #6b7280;
+    --dtu-border: #e5e0d8;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--white);
+    color: #1a1a1a;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ─── TOP BAR ─── */
+  .top-bar {
+    background: var(--dtu-dark);
+    color: #ccc;
+    font-size: 12.5px;
+    padding: 7px 0;
+    border-bottom: 1px solid #2d2d4e;
+  }
+  .top-bar .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .top-bar a { color: #aaa; text-decoration: none; margin-left: 18px; }
+  .top-bar a:hover { color: var(--dtu-gold); }
+
+  /* ─── HEADER / NAV ─── */
+  header {
+    background: var(--white);
+    border-bottom: 2px solid var(--dtu-red);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+  }
+  .logo-img {
+    width: 62px;
+    height: 62px;
+    background: var(--dtu-red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    flex-shrink: 0;
+    /* PLACEHOLDER: replace with <img src="[DTU_LOGO_URL]" /> */
+  }
+  .logo-text { line-height: 1.2; }
+  .logo-text .uni { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--dtu-dark); font-weight: 700; }
+  .logo-text .sub { font-size: 11px; color: var(--dtu-gray); letter-spacing: 0.05em; text-transform: uppercase; }
+
+  nav ul { list-style: none; display: flex; gap: 4px; flex-wrap: wrap; }
+  nav ul li a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dtu-dark);
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    transition: background 0.2s, color 0.2s;
+  }
+  nav ul li a:hover { background: var(--dtu-red); color: white; }
+
+  .btn-admissions {
+    background: var(--dtu-red);
+    color: white !important;
+    padding: 8px 18px !important;
+    border-radius: 5px;
+  }
+  .btn-admissions:hover { background: #8b0000 !important; }
+
+  /* ─── HERO BANNER ─── */
+  .hero {
+    position: relative;
+    background: var(--dtu-dark);
+    min-height: 420px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    background: url('[CONFERENCE_BANNER_IMAGE_URL]') center/cover no-repeat;
+    /* PLACEHOLDER: replace [CONFERENCE_BANNER_IMAGE_URL] with actual image */
+    opacity: 0.35;
+  }
+  .hero-img-fallback {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #B22222 100%);
+    opacity: 0.9;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 56px 24px 48px;
+    width: 100%;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--dtu-gold);
+    color: var(--dtu-dark);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 3px;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 4vw, 40px);
+    color: white;
+    line-height: 1.25;
+    max-width: 780px;
+    margin-bottom: 14px;
+  }
+  .hero-meta {
+    color: rgba(255,255,255,0.75);
+    font-size: 14px;
+    margin-top: 10px;
+  }
+  .hero-meta strong { color: var(--dtu-gold); }
+
+  /* ─── BREADCRUMB ─── */
+  .breadcrumb {
+    background: var(--dtu-light);
+    border-bottom: 1px solid var(--dtu-border);
+    padding: 10px 0;
+    font-size: 13px;
+  }
+  .breadcrumb .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    color: var(--dtu-gray);
+  }
+  .breadcrumb a { color: var(--dtu-red); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+
+  /* ─── MAIN LAYOUT ─── */
+  .page-body {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ─── CONFERENCE INFO STRIP ─── */
+  .info-strip {
+    background: var(--dtu-light);
+    border-left: 5px solid var(--dtu-red);
+    padding: 20px 28px;
+    margin: 40px 0 0;
+    border-radius: 0 8px 8px 0;
+  }
+  .info-strip h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--dtu-dark);
+    margin-bottom: 8px;
+  }
+  .info-strip p { font-size: 14.5px; color: #333; }
+  .info-strip p + p { margin-top: 4px; }
+  .info-strip strong { color: var(--dtu-dark); }
+
+  /* ─── ABOUT SECTION ─── */
+  section { margin: 56px 0; }
+  section h2.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--dtu-dark);
+    border-bottom: 3px solid var(--dtu-red);
+    padding-bottom: 10px;
+    margin-bottom: 22px;
+    display: inline-block;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    align-items: start;
+  }
+  .about-text p { color: #333; margin-bottom: 14px; font-size: 15.5px; }
+  .about-img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #d1d5db url('[ABOUT_IMAGE_URL]') center/cover no-repeat;
+    /* PLACEHOLDER: replace [ABOUT_IMAGE_URL] */
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9ca3af;
+    font-size: 13px;
+    font-style: italic;
+  }
+
+  /* ─── TOPICS ─── */
+  .topics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--dtu-border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .topics-grid ul {
+    list-style: none;
+    padding: 24px 28px;
+  }
+  .topics-grid ul:first-child {
+    border-right: 1px solid var(--dtu-border);
+  }
+  .topics-grid ul li {
+    padding: 7px 0;
+    padding-left: 20px;
+    position: relative;
+    font-size: 14.5px;
+    color: #2d2d2d;
+    border-bottom: 1px solid #f0ece4;
+  }
+  .topics-grid ul li:last-child { border-bottom: none; }
+  .topics-grid ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 7px;
+    height: 7px;
+    background: var(--dtu-red);
+    border-radius: 50%;
+  }
+
+  /* ─── REGISTRATION ─── */
+  .reg-box {
+    background: var(--dtu-dark);
+    color: white;
+    border-radius: 10px;
+    padding: 36px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 36px;
+    align-items: start;
+  }
+  .reg-box h2.section-title { color: var(--dtu-gold); border-color: var(--dtu-gold); }
+  .reg-deadline {
+    background: var(--dtu-accent);
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 4px;
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .fee-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  .fee-table th {
+    background: rgba(255,255,255,0.1);
+    text-align: left;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--dtu-gold);
+  }
+  .fee-table td {
+    padding: 9px 14px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .fee-table tr:last-child td { border-bottom: none; }
+
+  .qr-panel { text-align: center; min-width: 160px; }
+  .qr-placeholder {
+    width: 140px;
+    height: 140px;
+    background: white;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #555;
+    text-align: center;
+    padding: 10px;
+    margin: 0 auto 12px;
+    /* PLACEHOLDER: replace with <img src="[QR_CODE_IMAGE_URL]" /> */
+  }
+  .btn-register {
+    display: inline-block;
+    margin-top: 24px;
+    background: var(--dtu-gold);
+    color: var(--dtu-dark);
+    font-weight: 700;
+    font-size: 15px;
+    padding: 12px 30px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn-register:hover { background: #b8952e; }
+
+  .bank-details {
+    margin-top: 20px;
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.7);
+    line-height: 2;
+  }
+  .bank-details strong { color: white; }
+
+  /* ─── PEOPLE SECTIONS ─── */
+  .people-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 24px;
+    margin-top: 8px;
+  }
+  .person-card {
+    text-align: center;
+  }
+  .person-photo {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #e5e7eb url('[PERSON_PHOTO_URL]') center/cover no-repeat;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9ca3af;
+    font-size: 10px;
+    border: 3px solid var(--dtu-border);
+    /* PLACEHOLDER: each card's background-image should be set inline */
+  }
+  .person-card .name {
+    font-weight: 700;
+    font-size: 14.5px;
+    color: var(--dtu-dark);
+    margin-bottom: 3px;
+  }
+  .person-card .role {
+    font-size: 12.5px;
+    color: var(--dtu-gray);
+    line-height: 1.4;
+  }
+
+  /* ─── TABS FOR COMMITTEE ─── */
+  .tab-wrap { margin-top: 8px; }
+  .tab-btns { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 0; }
+  .tab-btn {
+    background: var(--dtu-light);
+    border: 1px solid var(--dtu-border);
+    border-bottom: none;
+    padding: 10px 22px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--dtu-gray);
+    cursor: pointer;
+    border-radius: 5px 5px 0 0;
+    transition: background 0.15s, color 0.15s;
+  }
+  .tab-btn.active {
+    background: white;
+    color: var(--dtu-red);
+    border-color: var(--dtu-border);
+    border-bottom: 2px solid white;
+    margin-bottom: -1px;
+    position: relative;
+  }
+  .tab-panel {
+    display: none;
+    border: 1px solid var(--dtu-border);
+    border-radius: 0 6px 6px 6px;
+    padding: 28px;
+    background: white;
+  }
+  .tab-panel.active { display: block; }
+
+  .committee-section + .committee-section { margin-top: 28px; }
+  .committee-section h4 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--dtu-red);
+    font-weight: 700;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--dtu-border);
+  }
+  .committee-section ul { list-style: none; }
+  .committee-section ul li {
+    padding: 7px 0;
+    font-size: 14.5px;
+    color: #333;
+    border-bottom: 1px solid #f5f2ec;
+    display: flex;
+    gap: 8px;
+  }
+  .committee-section ul li:last-child { border-bottom: none; }
+  .committee-section ul li strong { color: var(--dtu-dark); min-width: 200px; }
+
+  /* ─── ABOUT DTU ─── */
+  .about-dtu {
+    background: var(--dtu-light);
+    border-radius: 10px;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    align-items: center;
+  }
+  .about-dtu h2.section-title { margin-bottom: 16px; }
+  .about-dtu p { font-size: 15px; color: #444; margin-bottom: 12px; }
+  .about-dtu .know-more {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--dtu-red);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid var(--dtu-red);
+    padding-bottom: 2px;
+    font-size: 14px;
+  }
+  .dtu-campus-img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    border-radius: 8px;
+    background: #c9d2d9 url('[DTU_CAMPUS_IMAGE_URL]') center/cover no-repeat;
+    /* PLACEHOLDER: replace [DTU_CAMPUS_IMAGE_URL] */
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+    font-size: 13px;
+    font-style: italic;
+  }
+
+  /* ─── CONTACT ─── */
+  .contact-section {
+    background: var(--dtu-dark);
+    color: white;
+    border-radius: 10px;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 36px;
+    align-items: center;
+  }
+  .contact-section h2.section-title { color: white; border-color: var(--dtu-gold); }
+  .contact-items { display: flex; flex-direction: column; gap: 18px; }
+  .contact-item h4 { font-size: 15px; color: var(--dtu-gold); font-weight: 700; margin-bottom: 3px; }
+  .contact-item p { font-size: 14px; color: rgba(255,255,255,0.8); }
+  .contact-item a { color: #93c5fd; text-decoration: none; }
+  .contact-cta { text-align: center; }
+  .contact-cta p { font-size: 13px; color: rgba(255,255,255,0.55); margin-bottom: 14px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dtu-navy);
+    color: rgba(255,255,255,0.65);
+    margin-top: 80px;
+    padding: 56px 0 0;
+  }
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 36px;
+  }
+  .footer-brand .logo-img { width: 52px; height: 52px; font-size: 18px; margin-bottom: 14px; }
+  .footer-brand p { font-size: 13.5px; line-height: 1.7; color: rgba(255,255,255,0.55); margin-top: 10px; }
+  .footer-col h5 {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--dtu-gold);
+    margin-bottom: 14px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 8px; }
+  .footer-col ul li a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13.5px; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: white; }
+  .social-links { display: flex; gap: 12px; margin-top: 18px; }
+  .social-links a {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 14px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .social-links a:hover { border-color: var(--dtu-gold); color: var(--dtu-gold); }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 40px auto 0;
+    padding: 18px 24px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.4);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .footer-bottom a { color: rgba(255,255,255,0.4); text-decoration: none; }
+  .footer-bottom a:hover { color: white; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .about-grid, .topics-grid, .reg-box, .about-dtu, .contact-section, .footer-grid {
+      grid-template-columns: 1fr;
+    }
+    .topics-grid ul:first-child { border-right: none; border-bottom: 1px solid var(--dtu-border); }
+    .header-inner { flex-wrap: wrap; }
+    nav { display: none; }
+    .people-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="inner">
+    <span>Delhi Technological University — Formerly DCE, Est. 1941</span>
+    <div>
+      <a href="#">News</a>
+      <a href="#">Events</a>
+      <a href="#">Jobs</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo-wrap">
+      <img src="https://www.dtu.ac.in/Web/rnd/dtulogo.png" width="62" height="62" alt="DTU Logo">
+      <!-- <div class="logo-img">DTU</div> -->
+      <div class="logo-text">
+        <div class="uni">Delhi Technological University</div>
+        <div class="sub">Formerly Delhi College of Engineering</div>
+      </div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Academics</a></li>
+        <li><a href="#">Research</a></li>
+        <li><a href="#">Departments</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#" class="btn-admissions">Admissions</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-img"></div><!-- PLACEHOLDER: set style="background-image:url('[BANNER_IMAGE]')" -->
+  <div class="hero-img-fallback"></div>
+  <div class="hero-content">
+    <div class="hero-badge">[CONFERENCE SHORT NAME / ACRONYM]</div>
+    <h1>[FULL CONFERENCE NAME]</h1>
+    <div class="hero-meta">
+      <strong>[DATE RANGE, e.g. January 15 – 16, 2027]</strong> &nbsp;|&nbsp;
+      Organised by Delhi Technological University, New Delhi
+    </div>
+  </div>
+</div>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="inner">
+    <a href="#">Home</a> &rsaquo; <a href="#">Events</a> &rsaquo; [CONFERENCE SHORT NAME]
+  </div>
+</div>
+
+<!-- MAIN PAGE BODY -->
+<div class="page-body">
+
+  <!-- INFO STRIP -->
+  <div class="info-strip">
+    <h2>[FULL CONFERENCE NAME]</h2>
+    <p><strong>Organised by:</strong> Delhi Technological University, Shahbad Daulatpur, Main Bawana Road, New Delhi – 110042, India</p>
+    <p><strong>Sponsored by:</strong> [SPONSOR 1 NAME] | [SPONSOR 2 NAME] &nbsp;<!-- PLACEHOLDER: add/remove sponsors --></p>
+  </div>
+
+  <!-- ABOUT -->
+  <section>
+    <h2 class="section-title">About</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          <!-- PLACEHOLDER: Replace with conference description -->
+          [CONFERENCE DESCRIPTION PARAGRAPH 1 — e.g., "The International Conference on ... aims to bring together researchers, academicians, industry experts, and practitioners to explore cutting-edge innovations and address emerging challenges in ..."]
+        </p>
+        <p>
+          <!-- PLACEHOLDER: Second paragraph -->
+          [CONFERENCE DESCRIPTION PARAGRAPH 2 — e.g., themes, objectives, scope, and significance of the event.]
+        </p>
+        <p>
+          <!-- PLACEHOLDER: Third paragraph -->
+          [CONFERENCE DESCRIPTION PARAGRAPH 3 — what this conference serves as, e.g., premier platform for knowledge exchange and collaboration.]
+        </p>
+      </div>
+      <!-- PLACEHOLDER: replace background-image with actual conference/campus photo -->
+      <div class="about-img" style="background-image:url('[ABOUT_SECTION_IMAGE_URL]')">
+        [About Section Image Placeholder]
+      </div>
+    </div>
+  </section>
+
+  <!-- TOPICS -->
+  <section>
+    <h2 class="section-title">Topics to be Covered</h2>
+    <div class="topics-grid">
+      <ul>
+        <!-- PLACEHOLDER: Replace each <li> with actual topic -->
+        <li>[Topic 1]</li>
+        <li>[Topic 2]</li>
+        <li>[Topic 3]</li>
+        <li>[Topic 4]</li>
+        <li>[Topic 5]</li>
+        <li>[Topic 6]</li>
+        <li>[Topic 7]</li>
+        <li>[Topic 8]</li>
+        <li>[Topic 9]</li>
+        <li>[Topic 10]</li>
+        <li>[Topic 11]</li>
+        <li>[Topic 12]</li>
+      </ul>
+      <ul>
+        <li>[Topic 13]</li>
+        <li>[Topic 14]</li>
+        <li>[Topic 15]</li>
+        <li>[Topic 16]</li>
+        <li>[Topic 17]</li>
+        <li>[Topic 18]</li>
+        <li>[Topic 19]</li>
+        <li>[Topic 20]</li>
+        <li>[Topic 21]</li>
+        <li>[Topic 22]</li>
+        <li>[Topic 23]</li>
+        <li>[Topic 24]</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- REGISTRATION -->
+  <section>
+    <div class="reg-box">
+      <div>
+        <h2 class="section-title">Registration &amp; Participation</h2>
+        <div class="reg-deadline">
+          Last date of Registration &amp; Abstract Submission: <strong>[DEADLINE DATE]</strong>
+        </div>
+        <table class="fee-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Mode</th>
+              <th>Fees (Incl. GST)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- PLACEHOLDER: update categories, mode and fee amounts -->
+            <tr><td>UG/PG Student</td><td>Online</td><td>Rs [AMOUNT]/-</td></tr>
+            <tr><td>Academic / Industry / Research Scholar</td><td>Online</td><td>Rs [AMOUNT]/-</td></tr>
+            <tr><td>UG/PG Student</td><td>Offline*</td><td>Rs [AMOUNT]/-</td></tr>
+            <tr><td>Academic / Industry / Research Scholar</td><td>Offline*</td><td>Rs [AMOUNT]/-</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:12.5px;color:rgba(255,255,255,0.55);margin-top:12px;">*[Inclusions note, e.g. Breakfast and Lunch only without Accommodation]</p>
+        <p style="font-size:12.5px;color:rgba(255,255,255,0.55);margin-top:4px;">**[Note about full papers, proceedings, APC charges etc.]</p>
+
+        <div class="bank-details">
+          The account details for online payment are —<br>
+          <strong>Name of Beneficiary:</strong> [BENEFICIARY NAME]<br>
+          <strong>Account No.:</strong> [ACCOUNT NUMBER]<br>
+          <strong>IFSC Code:</strong> [IFSC CODE]<br>
+          <strong>Bank Name:</strong> [BANK NAME &amp; BRANCH]
+        </div>
+
+        <a href="[REGISTRATION_FORM_LINK]" class="btn-register">Register Here</a>
+      </div>
+      <div class="qr-panel">
+        <!-- PLACEHOLDER: replace div with <img src="[QR_CODE_IMAGE_URL]" width="140" height="140" alt="Scan to Register"> -->
+        <div class="qr-placeholder">Scan QR to Register<br>[QR CODE IMAGE]</div>
+        <p style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:6px;">Scan to Register</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHIEF PATRON -->
+  <section>
+    <h2 class="section-title">Chief Patron</h2>
+    <div class="people-grid" style="max-width:240px;">
+      <div class="person-card">
+        <!-- PLACEHOLDER: set background-image or replace with <img> -->
+        <div class="person-photo" style="background-image:url('[CHIEF_PATRON_PHOTO_URL]')">[Photo]</div>
+        <div class="name">[Chief Patron Name]</div>
+        <div class="role">[Title / Designation], Delhi Technological University</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PATRONS -->
+  <section>
+    <h2 class="section-title">Patrons</h2>
+    <div class="people-grid">
+      <!-- PLACEHOLDER: duplicate person-card for each patron -->
+      <div class="person-card">
+        <div class="person-photo" style="background-image:url('[PATRON_1_PHOTO_URL]')">[Photo]</div>
+        <div class="name">[Patron 1 Name]</div>
+        <div class="role">[Patron 1 Designation], DTU</div>
+      </div>
+      <div class="person-card">
+        <div class="person-photo" style="background-image:url('[PATRON_2_PHOTO_URL]')">[Photo]</div>
+        <div class="name">[Patron 2 Name]</div>
+        <div class="role">[Patron 2 Designation], DTU</div>
+      </div>
+      <div class="person-card">
+        <div class="person-photo" style="background-image:url('[PATRON_3_PHOTO_URL]')">[Photo]</div>
+        <div class="name">[Patron 3 Name]</div>
+        <div class="role">[Patron 3 Designation], DTU</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CO-PATRON -->
+  <section>
+    <h2 class="section-title">Co-Patron</h2>
+    <div class="people-grid" style="max-width:240px;">
+      <div class="person-card">
+        <div class="person-photo" style="background-image:url('[CO_PATRON_PHOTO_URL]')">[Photo]</div>
+        <div class="name">[Co-Patron Name]</div>
+        <div class="role">[Co-Patron Designation], DTU</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONFERENCE CHAIR -->
+  <section>
+    <h2 class="section-title">Conference Chair (Convener)</h2>
+    <div class="people-grid" style="max-width:240px;">
+      <div class="person-card">
+        <div class="person-photo" style="background-image:url('[CHAIR_PHOTO_URL]')">[Photo]</div>
+        <div class="name">[Conference Chair Name]</div>
+        <div class="role">[Designation], [Department], Delhi Technological University</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMITTEE TABS -->
+  <section>
+    <h2 class="section-title">Members</h2>
+    <div class="tab-wrap">
+      <div class="tab-btns">
+        <button class="tab-btn active" onclick="showTab('committee')">Committee</button>
+        <button class="tab-btn" onclick="showTab('coordinators')">Coordinators</button>
+        <button class="tab-btn" onclick="showTab('speakers')">Speakers</button>
+      </div>
+
+      <!-- COMMITTEE TAB -->
+      <div class="tab-panel active" id="tab-committee">
+
+        <div class="committee-section">
+          <h4>Organizing Committee</h4>
+          <ul>
+            <!-- PLACEHOLDER: add/remove list items -->
+            <li><strong>[Name, Designation]</strong> [Department], Delhi Technological University</li>
+            <li><strong>[Name, Designation]</strong> [Department], Delhi Technological University</li>
+            <li><strong>[Name, Designation]</strong> [Department], Delhi Technological University</li>
+            <li><strong>[Name, Designation]</strong> [Department], Delhi Technological University</li>
+          </ul>
+        </div>
+
+        <div class="committee-section">
+          <h4>Advisory Committee</h4>
+          <ul>
+            <li><strong>[Name]</strong> [Institution / Organisation]</li>
+            <li><strong>[Name]</strong> [Institution / Organisation]</li>
+            <li><strong>[Name]</strong> [Institution / Organisation]</li>
+            <li><strong>[Name]</strong> [Institution / Organisation]</li>
+            <li><strong>[Name]</strong> [Institution / Organisation]</li>
+          </ul>
+        </div>
+
+        <div class="committee-section">
+          <h4>Internal Programme Committee</h4>
+          <ul>
+            <li><strong>[Name, Designation]</strong> [Department], DTU</li>
+            <li><strong>[Name, Designation]</strong> [Department], DTU</li>
+            <li><strong>[Name, Designation]</strong> [Department], DTU</li>
+            <li><strong>[Name, Designation]</strong> [Department], DTU</li>
+            <li><strong>[Name, Designation]</strong> [Department], DTU</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- COORDINATORS TAB -->
+      <div class="tab-panel" id="tab-coordinators">
+        <div class="committee-section">
+          <h4>Coordinators</h4>
+          <ul>
+            <li><strong>[Coordinator Name, Designation]</strong> [Department], Delhi Technological University</li>
+            <li><strong>[Coordinator Name, Designation]</strong> [Department], Delhi Technological University</li>
+            <li><strong>[Coordinator Name, Designation]</strong> [Department], Delhi Technological University</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SPEAKERS TAB -->
+      <div class="tab-panel" id="tab-speakers">
+        <div class="committee-section">
+          <h4>Tentative Speaker List</h4>
+          <ul>
+            <!-- PLACEHOLDER: replace with actual speakers -->
+            <li><strong>[Speaker Name]</strong> [Organisation / Designation]</li>
+            <li><strong>[Speaker Name]</strong> [Organisation / Designation]</li>
+            <li><strong>[Speaker Name]</strong> [Organisation / Designation]</li>
+            <li><strong>[Speaker Name]</strong> [Organisation / Designation]</li>
+            <li><strong>[Speaker Name]</strong> [Organisation / Designation]</li>
+            <li><strong>[Speaker Name]</strong> [Organisation / Designation]</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT DTU -->
+  <section>
+    <div class="about-dtu">
+      <div>
+        <h2 class="section-title">Delhi Technological University</h2>
+        <p>
+          <!-- PLACEHOLDER: Replace with official DTU description -->
+          Delhi Technological University (DTU), formerly Delhi College of Engineering, is a premier technical university in Delhi, India. Established in 1941, it is one of the oldest and most prestigious engineering institutions in the country, offering programmes in engineering, technology, management, and applied sciences.
+        </p>
+        <p>
+          Accredited by NAAC, DTU offers over [NUMBER] undergraduate, postgraduate, and doctoral programmes across [NUMBER] departments. With a strong focus on research and innovation, DTU continues to be ranked among the top technical universities in India.
+        </p>
+        <a href="https://www.dtu.ac.in" target="_blank" class="know-more">Know More →</a>
+      </div>
+      <!-- PLACEHOLDER: replace background-image with actual DTU campus photo -->
+      <div class="dtu-campus-img" style="background-image:url('https://dtu.ac.in/modules/alumni_old/images2/971435_560604467348068_1180735936_n.jpg')">[DTU Campus Image Placeholder]</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section>
+    <div class="contact-section">
+      <div>
+        <h2 class="section-title">Contact</h2>
+        <p style="font-size:14px;color:rgba(255,255,255,0.65);margin-bottom:22px;">Contact for Enquiries</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <!-- PLACEHOLDER: Replace with actual contact person 1 details -->
+            <h4>[Contact Person 1 Name]</h4>
+            <p>📞 [Phone Number]</p>
+            <p>✉️ <a href="mailto:[email@dtu.ac.in]">[email@dtu.ac.in]</a></p>
+          </div>
+          <div class="contact-item">
+            <!-- PLACEHOLDER: Replace with actual contact person 2 details -->
+            <h4>[Contact Person 2 Name]</h4>
+            <p>📞 [Phone Number]</p>
+            <p>✉️ <a href="mailto:[email@dtu.ac.in]">[email@dtu.ac.in]</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="contact-cta">
+        <p>Click here to register</p>
+        <a href="[REGISTRATION_FORM_LINK]" class="btn-register">Register Now</a>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end page-body -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <!-- PLACEHOLDER: replace with DTU logo image -->
+      <img src="https://www.dtu.ac.in/Web/rnd/dtulogo.png" width="62" height="62" alt="DTU Logo">
+      <p>Delhi Technological University<br>Shahbad Daulatpur, Main Bawana Road,<br>New Delhi – 110042, India</p>
+      <div class="social-links">
+        <!-- PLACEHOLDER: update href links for DTU's official social pages -->
+        <a href="#" title="Facebook">f</a>
+        <a href="#" title="Twitter">𝕏</a>
+        <a href="#" title="YouTube">▶</a>
+        <a href="#" title="LinkedIn">in</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#">Apply Now</a></li>
+        <li><a href="#">Maps &amp; Directions</a></li>
+        <li><a href="#">Anti Ragging</a></li>
+        <li><a href="#">Outreach</a></li>
+        <li><a href="#">NIRF</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Research</h5>
+      <ul>
+        <li><a href="#">Research Centers</a></li>
+        <li><a href="#">Publications</a></li>
+        <li><a href="#">Patents</a></li>
+        <li><a href="#">Projects</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Resources</h5>
+      <ul>
+        <li><a href="#">Academic Calendar</a></li>
+        <li><a href="#">Student Portal</a></li>
+        <li><a href="#">Faculty Portal</a></li>
+        <li><a href="#">Library</a></li>
+        <li><a href="#">E-Resources</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>©2026 Delhi Technological University</span>
+    <span>
+      <a href="#">Privacy Policy</a> &nbsp;|&nbsp;
+      <a href="#">Grievance</a> &nbsp;|&nbsp;
+      <a href="#">RTI</a> &nbsp;|&nbsp;
+      <a href="#">Terms &amp; Conditions</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+  function showTab(name) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
+</body>
+</html>
